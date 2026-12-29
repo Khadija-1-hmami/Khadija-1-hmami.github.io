@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Drahmi — Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:"Newsreader";font-weight:200 800;src:url("../fonts/newsreader-latin-opsz-normal.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;src:url("../fonts/newsreader-latin-opsz-italic.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:100 900;src:url("../fonts/inter-latin-wght-normal.woff2") format("woff2")}
+:root{--bg:#0c0b0a;--panel:#141210;--line:rgba(236,231,220,.09);--fg:#ece7dc;--mut:#9b958a;--ac:#ff6a3d;--serif:"Newsreader",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--fg);font:400 14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;display:grid;grid-template-columns:232px 1fr;min-height:900px}
+.sb{border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;gap:28px;background:#0a0908}
+.logo{font:400 28px/1 var(--serif);letter-spacing:-.02em;padding:0 10px}.logo i{color:var(--ac);font-style:normal}
+nav{display:grid;gap:2px}nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--mut);font-weight:500;text-decoration:none}nav a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav a.on{background:rgba(236,231,220,.07);color:var(--fg)}nav a.on svg{color:var(--ac)}
+.tip{margin-top:auto;border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--panel)}.tip b{display:block;font-weight:600;margin-bottom:4px}.tip span{color:var(--mut);font-size:12.5px}
+main{padding:28px 36px 32px;display:grid;gap:20px;align-content:start;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.top h1{font:400 34px/1.1 var(--serif);letter-spacing:-.015em}.top p{color:var(--mut);font-size:13.5px;margin-top:4px}
+.act{display:flex;gap:10px;align-items:center}.pill{border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-weight:500;font-size:13px;background:var(--panel)}.btn{background:var(--ac);color:#140d0a;border-radius:99px;padding:10px 18px;font-weight:600;font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.k .l{color:var(--mut);font-size:12.5px;font-weight:500}.k .v{font:400 34px/1.1 var(--serif);letter-spacing:-.015em;margin:8px 0 10px}.k .v small{font:500 13px var(--sans);color:var(--mut);margin-left:4px}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}.chip.a{color:var(--ac);border-color:rgba(255,106,61,.35)}
+.pb{height:6px;border-radius:9px;background:rgba(236,231,220,.1);overflow:hidden;margin:2px 0 9px}.pb u{display:block;height:100%;background:var(--ac);border-radius:9px}
+.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.row3{display:grid;grid-template-columns:1.9fr 1fr;gap:16px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}.hd h2{font:400 21px/1.2 var(--serif);letter-spacing:-.01em}.hd p{color:var(--mut);font-size:12.5px;margin-top:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px}.seg span{padding:4px 12px;font-size:12px;font-weight:500;color:var(--mut);border-radius:99px}.seg .on{background:var(--fg);color:#141210}
+.lg{display:flex;gap:18px;color:var(--mut);font-size:12.5px;margin-top:6px}.lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
+svg text{font:500 11.5px var(--sans);fill:var(--mut)}
+.dn{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center}.dn svg{width:132px;height:132px}.dn .c{font:400 25px var(--serif);fill:var(--fg)}
+.cat{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.cat:first-child{border-top:0}.cat span:first-child{display:flex;align-items:center;gap:9px;white-space:nowrap}.cat i{width:9px;height:9px;border-radius:3px;flex:none}.cat span:last-child{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--mut);font-weight:500;font-size:12px;padding:0 0 9px}td{padding:11px 0;border-top:1px solid var(--line)}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}td .t{font-weight:500}td .d{color:var(--mut);font-size:12.5px}.in{color:var(--fg)}.out{color:var(--fg)}.plus{color:var(--ac)}
+.goal{padding:11px 0;border-top:1px solid var(--line)}.goal:first-of-type{border-top:0;padding-top:0}.goal .g1{display:flex;justify-content:space-between;font-weight:500;margin-bottom:8px}.goal .g2{display:flex;justify-content:space-between;color:var(--mut);font-size:12.5px;margin-top:-2px}
+@media(max-width:760px){.tt{display:none}#bars svg text{font-size:17px}#bars svg{overflow:visible}body{grid-template-columns:1fr;min-height:0}.sb{flex-direction:row;align-items:center;justify-content:space-between;padding:16px 18px;border-right:0;border-bottom:1px solid var(--line)}nav,.tip{display:none}main{padding:22px 18px 28px}.top{flex-direction:column;align-items:flex-start}.top h1{font-size:30px}.kpis,.row2,.row3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr;gap:12px}.k .v{font-size:27px}.card{padding:18px}.dn{grid-template-columns:1fr;justify-items:center}.dn>div:last-child{width:100%}}
+</style></head><body>
+<aside class="sb"><div class="logo">Drahmi<i>.</i></div>
+<nav aria-label="Main">
+<a class="on" href="#"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Expenses</a>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l2-3h12l2 3M16 14h2"/></svg>Budgets</a>
+<a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></svg>Savings goals</a>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</a>
+<a href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+</nav>
+<div class="tip"><b>December budget</b><span>You have 650 DH left to spend this month.</span></div></aside>
+<main>
+<div class="top"><div><h1>Dashboard</h1><p>Your finances at a glance · December 2026</p></div><div class="act"><span class="pill">December 2026 ▾</span><span class="btn">+ Add expense</span></div></div>
+<section class="kpis" aria-label="Summary">
+<div class="card k"><div class="l">Available balance</div><div class="v">12,480<small>DH</small></div><span class="chip">+1,650 DH this month</span></div>
+<div class="card k"><div class="l">Spent this month</div><div class="v">3,350<small>DH</small></div><span class="chip">▼ 14% vs November</span></div>
+<div class="card k"><div class="l">Monthly budget</div><div class="v">4,000<small>DH</small></div><div class="pb"><u style="width:84%"></u></div><span class="chip a">84% used · 650 DH left</span></div>
+<div class="card k"><div class="l">Savings this month</div><div class="v">1,650<small>DH</small></div><span class="chip">33% of income</span></div>
+</section>
+<section class="row2">
+<div class="card"><div class="hd"><div><h2>Spending overview</h2><p>Expenses and savings, last 6 months</p></div><div class="seg"><span>3M</span><span class="on">6M</span><span>1Y</span></div></div>
+<div id="bars"></div><div class="lg"><span><i style="background:#ece7dc"></i>Expenses</span><span><i style="background:var(--ac)"></i>Savings</span></div></div>
+<div class="card"><div class="hd"><div><h2>By category</h2><p>December spending</p></div></div><div class="dn"><div id="dn"></div><div id="cats"></div></div></div>
+</section>
+<section class="row3">
+<div class="card"><div class="hd"><div><h2>Recent transactions</h2><p>Latest activity</p></div><span class="chip">View all</span></div>
+<table><thead><tr><th>Transaction</th><th>Category</th><th>Date</th><th>Amount</th></tr></thead><tbody>
+<tr><td><span class="t">Monthly rent</span></td><td><span class="chip">Housing</span></td><td class="d">Dec 1</td><td class="out">−1,200.00 DH</td></tr>
+<tr><td><span class="t">Allowance</span></td><td><span class="chip a">Income</span></td><td class="d">Dec 1</td><td class="plus">+5,000.00 DH</td></tr>
+<tr><td><span class="t">Weekly groceries</span></td><td><span class="chip">Food &amp; groceries</span></td><td class="d">Dec 18</td><td class="out">−212.40 DH</td></tr>
+<tr><td><span class="t">Tram pass</span></td><td><span class="chip">Transport</span></td><td class="d">Dec 20</td><td class="out">−60.00 DH</td></tr>
+<tr><td><span class="t">Cinema tickets</span></td><td><span class="chip">Leisure</span></td><td class="d">Dec 22</td><td class="out">−90.00 DH</td></tr>
+</tbody></table></div>
+<div class="card"><div class="hd"><div><h2>Savings goals</h2><p>Progress so far</p></div></div>
+<div class="goal"><div class="g1"><span>Emergency fund</span><span>65%</span></div><div class="pb"><u style="width:65%"></u></div><div class="g2"><span>6,500 DH saved</span><span>of 10,000 DH</span></div></div>
+<div class="goal"><div class="g1"><span>New laptop</span><span>40%</span></div><div class="pb"><u style="width:40%"></u></div><div class="g2"><span>3,200 DH saved</span><span>of 8,000 DH</span></div></div>
+<div class="goal"><div class="g1"><span>Summer trip</span><span>60%</span></div><div class="pb"><u style="width:60%"></u></div><div class="g2"><span>1,800 DH saved</span><span>of 3,000 DH</span></div></div>
+</div></section>
+</main>
+<script>
+// sample data (MAD): income 5,000 DH/month; savings = income - expenses; December categories sum to December expenses
+const M=['Jul','Aug','Sep','Oct','Nov','Dec'],E=[3800,3450,4100,3600,3900,3350],S=E.map(v=>5000-v),f=n=>n.toLocaleString('en-US');
+{const W=640,H=292,x0=46,x1=632,yb=256,yt=88,G=(x1-x0)/6,Y=v=>yb-v/5000*(yb-yt);let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Expenses and savings, last six months">`;
+[0,1000,2000,3000,4000,5000].forEach(v=>s+=`<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(236,231,220,.08)"/><text x="${x0-10}" y="${Y(v)+4}" text-anchor="end">${v?f(v):0}</text>`);
+E.forEach((e,i)=>{const cx=x0+G*(i+.5),bw=40,eh=e/5000*(yb-yt),sh=S[i]/5000*(yb-yt);s+=`<rect x="${cx-bw/2}" y="${yb-eh}" width="${bw}" height="${eh}" fill="#ece7dc" rx="4" opacity="${i==5?1:.82}"/><rect x="${cx-bw/2}" y="${yb-eh-sh}" width="${bw}" height="${sh}" fill="#ff6a3d" rx="4" opacity="${i==5?1:.85}"/><text x="${cx}" y="${yb+20}" text-anchor="middle" style="${i==5?'fill:#ece7dc':''}">${M[i]}</text>`});
+const cx=x0+G*5.5;s+=`<g class="tt" transform="translate(${cx-98},8)"><path d="M0 0H128a9 9 0 0 1 9 9V57a9 9 0 0 1-9 9H108l-10 9-10-9H0z" transform="translate(0 0)" fill="#1d1a17" stroke="rgba(236,231,220,.14)" opacity="0"/><rect width="134" height="62" rx="9" fill="#1d1a17" stroke="rgba(236,231,220,.14)"/><path d="M88 62l10 9 10-9z" fill="#1d1a17"/><text x="12" y="19" style="fill:#9b958a">December</text><text x="12" y="36" style="fill:#ece7dc">Expenses  3,350 DH</text><text x="12" y="52" style="fill:#ff6a3d">Savings  1,650 DH</text></g>`;
+document.getElementById('bars').innerHTML=s+'</svg>'}
+{const C=[['Housing',1200,'#ece7dc'],['Food & groceries',850,'#ff6a3d'],['Transport',400,'#a29c91'],['Leisure',350,'#665f56'],['Other',550,'#a85a40']],T=3350,R=56,L=2*Math.PI*R;let o=0,s=`<svg viewBox="0 0 150 150" role="img" aria-label="December spending by category"><g transform="rotate(-90 75 75)">`;
+C.forEach(c=>{const l=c[1]/T*L;s+=`<circle cx="75" cy="75" r="${R}" fill="none" stroke="${c[2]}" stroke-width="16" stroke-dasharray="${l-2.5} ${L-l+2.5}" stroke-dashoffset="${-o}"/>`;o+=l});
+document.getElementById('dn').innerHTML=s+`</g><text class="c" x="75" y="78" text-anchor="middle">3,350</text><text x="75" y="95" text-anchor="middle">DH spent</text></svg>`;
+document.getElementById('cats').innerHTML=C.map(c=>`<div class="cat"><span><i style="background:${c[2]}"></i>${c[0]}</span><span>${Math.round(c[1]/T*100)}% · ${f(c[1])}</span></div>`).join('')}
+</script></body></html>

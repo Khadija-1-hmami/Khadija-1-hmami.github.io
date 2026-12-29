@@ -1,0 +1,40 @@
+Folder PATH listing
+Volume serial number is B060-260F
+C:.
+|   apple-touch-icon.png
+|   favicon.ico
+|   favicon.svg
+|   index.html
+|   khadija-hmami-portfolio - Shortcut.lnk
+|   README.md
+|   structure.txt
+|   
++---assets
+|   +---fonts
+|   |   |   inter-greek-wght-normal.woff2
+|   |   |   inter-latin-wght-normal.woff2
+|   |   |   newsreader-latin-opsz-italic.woff2
+|   |   |   newsreader-latin-opsz-normal.woff2
+|   |   |   
+|   |   \---licenses
+|   |           inter-LICENSE.txt
+|   |           newsreader-LICENSE.txt
+|   |           
+|   +---images
+|   |       drahmi-dashboard-mobile.webp
+|   |       drahmi-dashboard.webp
+|   |       khadija-hmami.jpg
+|   |       smartbite-interface-mobile.webp
+|   |       smartbite-interface.webp
+|   |       
+|   \---mockups-src
+|           drahmi-dashboard.html
+|           smartbite-interface.html
+|           
++---css
+|       style.css
+|       
+\---js
+        fires-data.js
+        main.js
+        
